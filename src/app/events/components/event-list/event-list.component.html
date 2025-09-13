@@ -1,0 +1,17 @@
+<h2>Events</h2>
+<div *ngIf="loading">Loading...</div>
+
+<div *ngFor="let ev of events">
+  <h3>{{ ev.eventName }}</h3>
+  <p>{{ ev.eventType }} | {{ ev.eventStartDate | date:'dd MMM yyyy' }} → {{ ev.eventEndDate | date:'dd MMM yyyy' }}</p>
+
+  <h4>Inventories & Project Owners:</h4>
+  <ul>
+    <li *ngFor="let inv of ev.inventories">
+  {{ inv.name }} - Owner: {{ getOwnerName(inv, ev) }}
+</li>
+
+  </ul>
+
+  <hr>
+</div>
